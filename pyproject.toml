@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "know-thy-next"
+version = "0.1.0"
+description = "Measure human message surprisal in cledger conversations"
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+know-thy-next = "score:main"
+
+[tool.setuptools]
+py-modules = ["score"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

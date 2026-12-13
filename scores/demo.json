@@ -1,0 +1,28 @@
+{
+  "participant": "demo",
+  "project": "bakery",
+  "dataset": "bread-v1",
+  "track": "synthetic",
+  "config": {
+    "stage": "unpersonalized",
+    "checkpoint": "pretrained",
+    "model": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "tokenizer": "same-revision",
+    "template": "role-text-v1",
+    "protocol": "cledger-text-v1",
+    "window": 512,
+    "stride": 256,
+    "inference": "cpu-fp32-eager",
+    "torch": "2.13.0",
+    "transformers": "5.19.0"
+  },
+  "conversations": 1,
+  "messages": 2,
+  "tokens": 19,
+  "truncated_tokens": 0,
+  "excluded": {},
+  "bits": 130.99665758376327,
+  "bits_per_token": 6.894560925461224,
+  "perplexity": 118.97881674055755
+}

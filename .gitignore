@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.jsonl
+!fixtures/*.jsonl
+private/
+/know-thy-next-handoff.md
+build/
+dist/
+*.egg-info/
