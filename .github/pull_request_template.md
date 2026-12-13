@@ -4,7 +4,7 @@
 - [ ] I checked the public labels and counts for sensitive information.
 - [ ] I used the same sample across models and ran `python leaderboard.py --check .`.
 
-Describe your sampling rule and scorer commit. Optionally include a public project commit link. Keep private transcripts and logs out of the PR.
+Describe your sampling rule and scorer commit. For real scores, include a public project commit link and public ledger revision. Never submit private project results. Keep private transcripts and logs out of the PR.
 
 ## Code or documentation changes
 

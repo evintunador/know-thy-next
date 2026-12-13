@@ -18,3 +18,16 @@ Stage 1 measures human text predictability in the active conversation. These are
 ## Outside current scope
 
 Personalized retrieval, fine-tuning, training-run verification and a hosted submission service have no active leaderboard. A future personalization experiment should compare the same held-out targets against stage 1 and prevent future context from entering the predictor.
+
+## Planned acceptance criteria
+
+See [design decisions](design.md) for rationale. These are development targets, separate from the current [specification](spec.md).
+
+| ID | Required outcome | Acceptance example |
+| --- | --- | --- |
+| R9 | Score each human token, retain turn-level observations by default when saving. | Recompute project means and message quantiles without inference. Exact token windows replay a boundary or require optional losses. |
+| R10 | Select storage per project. | Run a local SQLite project beside an opt-in derived ledger. Verify local scoring creates no derived refs, hooks or configuration in the source. |
+| R11 | Keep canonical policies versioned and shareable. | Change the default while an old public snapshot and a custom filter still reproduce their original rankings. |
+| R12 | Enforce public, reproducible and complete coverage for default people rankings. | Exclude private sources and incomplete runs. Replay a frozen public submission independently. |
+| R13 | Offer local analytics and optional refresh controls. | Query partial private data offline. New events alone never start compute under default settings. |
+| R14 | Establish numerical comparability empirically. | Collect [synthetic reports](conformance.md) across target machines. Check alignment exactly and compare loss deltas before setting a ranking tolerance. |

@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import torch
 
+import conformance
 import leaderboard
 import score
 
@@ -110,6 +111,20 @@ class TestScoring(unittest.TestCase):
                     dict(second, project="x|y"), dict(second, perplexity=float("inf"))]:
             with self.assertRaises(ValueError):
                 leaderboard.render([RECORD, bad])
+
+    def test_conformance(self):
+        reference = json.loads(conformance.REFERENCE.read_text())["run"]
+        run = json.loads(json.dumps(reference))
+        case = run["cases"]["dialogue"]
+        case["bits"][0] += 1
+        case["bits"][1] -= 1
+        report = conformance.compare(reference, run)["dialogue"]
+        self.assertAlmostEqual(report["mean_delta"], 0)
+        self.assertAlmostEqual(report["max_absolute_delta"], 1)
+        self.assertGreater(report["mean_absolute_delta"], 0)
+        case["input_sha256"] = "different"
+        with self.assertRaises(ValueError):
+            conformance.compare(reference, run)
 
     def test_checked_in_board(self):
         records = [json.loads(p.read_text()) for p in sorted(Path("scores").glob("*.json"))]

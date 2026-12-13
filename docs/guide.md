@@ -94,6 +94,8 @@ Reuse the exact export across models. Change the sample label when the export ch
 
 ## Submit a result
 
+Submit only synthetic examples or results derived entirely from publicly accessible projects and public cledger records. Keep private results local, even in aggregate. The current board is provisional. Its automated check cannot enforce source visibility. The [planned default ranking](design.md#canonical-means-the-default-view) will require reproduction and coverage checks.
+
 1. Choose a pseudonym, a project alias and an opaque sample label. Reuse that dataset label only for the same sample. Describe your sampling rule in the PR without identifying the underlying work.
 2. Review the aggregate, including counts and exclusions. Copy only that JSON into a new file such as `scores/robin-garden-sample-01.json`.
 3. Run `python leaderboard.py`, then `python -m unittest -v`. Open a pull request with just the new JSON and updated `LEADERBOARD.md`. Inspect the diff for private information before sharing.
@@ -102,6 +104,6 @@ The board orders self-reported results by descending token-weighted bits/token w
 
 ### What can reviewers check?
 
-In your PR, optionally link a public project commit and describe how you selected conversations. A commit link can establish that a project exists. It cannot connect a private transcript to that project. Never attach private evidence. Reviewers can repeat a run locally if they already have authorized access to the same export. They should use the trusted scorer at the stated revision, compare counts exactly and report any numerical differences. Even a matching rerun cannot prove who wrote the messages or whether the sample was cherry-picked.
+In your PR, link the public project commit and public ledger revision for real submissions and describe how you selected conversations. A commit link can establish that a project exists. It cannot connect a private transcript to that project. Never attach private evidence. Reviewers can repeat a run locally if they already have authorized access to the same export. They should use the trusted scorer at the stated revision, compare counts exactly and report any numerical differences. Even a matching rerun cannot prove who wrote the messages or whether the sample was cherry-picked.
 
 For a score-only PR, reviewers should check that the diff adds only aggregate records and regenerates the board, read all public fields for sensitive details, and inspect the automated check. Run the validator from a trusted checkout with `python -I leaderboard.py --check /path/to/submission`. Keep credentials and private exports out of untrusted checkouts.

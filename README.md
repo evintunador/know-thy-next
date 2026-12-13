@@ -36,11 +36,13 @@ Both pretrained and instruction-tuned models can compete in this stage. Personal
 
 ## Bring your own projects
 
-Export each project locally with [conversation-ledger](https://github.com/evintunador/conversation-ledger), then run one or both SmolLM2 presets or a compatible checkpoint. Submit one aggregate JSON per project, sample and model by pull request. Keep the transcripts private. The leaderboard separates model configurations and labels all results **self-reported**. Automated checks catch inconsistent records, but cannot establish that someone actually ran a model on genuine conversations.
+Export each project locally with [conversation-ledger](https://github.com/evintunador/conversation-ledger), then run one or both SmolLM2 presets or a compatible checkpoint. Submit one aggregate JSON per public project, sample and model by pull request. Keep private project results local. Keep the transcripts private. The leaderboard separates model configurations and labels all results **self-reported**. Automated checks catch inconsistent records, but cannot establish that someone actually ran a model on genuine conversations.
 
 | I want to… | Start here |
 | --- | --- |
 | Run, compare, submit or review scores | [Contributor guide](docs/guide.md) |
 | Decide what the benchmark should do | [Requirements and acceptance criteria](docs/requirements.md) |
 | Reimplement or audit the calculation | [Scoring and record specification](docs/spec.md) |
+| Compare a machine or contribute numerical results | [Conformance guide](docs/conformance.md) |
+| Understand planned storage and ranking rules | [Design decisions](docs/design.md) |
 | Change the code with a coding agent | [Agent instructions](AGENTS.md) |

@@ -26,3 +26,9 @@ The last test command needs the cached base preset. Generate the Markdown board 
 ## Score review
 
 Use the [review instructions](docs/guide.md#what-can-reviewers-check). Inspect score-only PRs as data. Never execute submitted code with access to secrets or private ledgers. The PR check runs the base branch validator. Land protocol updates before submissions that require the new validator.
+
+## Documentation responsibilities
+
+Humans should find a first run and score interpretation in the README, privacy and recovery steps in the guide, and hardware contribution instructions in [conformance](docs/conformance.md). Keep the guide usable without reading source. This file gives coding agents the change map, invariants, tests and review boundaries. Keep the shared requirements authoritative for intent and the spec authoritative for implemented behavior. The two documents have different purposes. Verify their headings and content as well as links.
+
+Read [design decisions](docs/design.md) before planning storage or ranking changes. R9–R14 are targets. Avoid guessing annals APIs. Preserve frozen-export operation and defer upstream-specific adapters. Never infer permission to publish from permission to persist. Use only synthetic data for conformance. Run `python conformance.py` for numerical changes and report skipped hardware. Keep scoring outputs separate from diagnostic reports.
