@@ -1,6 +1,6 @@
 # Working on know-thy-next
 
-Start with [requirements](docs/requirements.md), then read the [protocol](docs/spec.md) and the [contributor workflow](docs/guide.md). The [README](README.md) is the public entry point.
+For installation, scoring or submission, follow the [operator guide](docs/guide.md). For development, start with [requirements](docs/requirements.md), then read the [protocol](docs/spec.md). The [README](README.md) is the public entry point.
 
 ## Change workflow
 
@@ -29,6 +29,8 @@ Use the [review instructions](docs/guide.md#what-can-reviewers-check). Inspect s
 
 ## Documentation responsibilities
 
-Humans should find a first run and score interpretation in the README, privacy and recovery steps in the guide, and hardware contribution instructions in [conformance](docs/conformance.md). Keep the guide usable without reading source. This file gives coding agents the change map, invariants, tests and review boundaries. Keep the shared requirements authoritative for intent and the spec authoritative for implemented behavior. The two documents have different purposes. Verify their headings and content as well as links.
+Write the README for someone deciding whether to delegate a task. Explain what they gain, setup size, ongoing resource use, data access, sharing and limits. Put exact commands, inputs, expected outputs and troubleshooting in the [operator guide](docs/guide.md) for agents and hands-on users. Use this file for development boundaries and checks. Keep requirements authoritative for intent and the specification authoritative for implemented behavior. Verify content as well as links.
+
+Preserve token-level calculation and synthetic numerical checks. For saved analytics, one scored human turn is the finest unit. Do not add a token cache or approximate a token window when a whole-turn filter suffices.
 
 Read [design decisions](docs/design.md) before planning storage or ranking changes. R9–R14 are targets. Avoid guessing annals APIs. Preserve frozen-export operation and defer upstream-specific adapters. Never infer permission to publish from permission to persist. Use only synthetic data for conformance. Run `python conformance.py` for numerical changes and report skipped hardware. Keep scoring outputs separate from diagnostic reports.

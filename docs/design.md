@@ -10,19 +10,20 @@ Start with “How unusual are my messages?” Let users explore which projects, 
 
 ## Keep one observation per scored human turn
 
-Calculate the loss of every target token, then normally retain the turn's total bits, human token and UTF-8 byte counts, truncated-target count, time, ordered source reference and run reference. Keep model provenance, selection policy, input snapshot and attribution mapping with the run. Distinguish the original assistant from the evaluator. Avoid copying text, token IDs or logits. Derived statistics and references can still be sensitive.
+Calculate the loss of every target token, then discard individual losses and retain the turn's total bits, exact human token and UTF-8 byte counts, truncated-target count, time, ordered source reference and run reference. Keep model provenance, selection policy, input snapshot and attribution mapping with the run. Distinguish the original assistant from the evaluator. Avoid copying text, token IDs or logits. Derived statistics and references can still be sensitive.
 
 | Question | Minimum evidence |
 | --- | --- |
 | Bits/token, perplexity, bits/byte, project or organization rollups | Sum turn totals and denominators before dividing. Never average perplexities. |
 | Message variance, skewness, quantiles, outliers or robust ranks | Turn totals and lengths. Analyze bits/message separately from bits/token per message. |
 | Date filters, trends, project interactions and clustered resampling | Turn time, grouping keys and stream boundaries |
-| Token variance or skewness | Additional streaming moments if desired |
-| Exact last K tokens, token quantiles or within-turn error locations | Ordered token losses or replay. For last K, recompute only the boundary turn with its original context if available. |
+| Last K human turns | Filter eligible turns, order by time with stable source tie-breakers and take up to K whole turns. Report the actual turn and token counts. |
 | Context gain, stronger vs weaker model, personalization | Matched runs on the same targets. Extra tokens from one evaluator cannot supply another prediction. |
 | Semantic surprise or utility | A separately defined measurement and evidence |
 
-For exact token windows, sort deterministically by time and stable source order. Never silently round a boundary to whole turns. If exact data is unavailable, offer an explicitly labeled whole-turn view or report that replay is needed. A compact optional local array of FP32 losses costs about 4 MB per million tokens per evaluator before indexing, with rounding error. Use FP64 where required for reference comparisons. Keep turn totals at original precision. Never create a ledger event per token. Synthetic numerical tests deliberately retain token losses.
+History filters select previously scored turns. Preserve their original conversation context, even when it precedes the filter. Compute bits/token as total bits divided by total human tokens across the selected turns. For example, two turns of 10 and 90 tokens costing 80 and 360 bits yield 4.4 bits/token.
+
+Keep analytics at turn granularity. Exact trailing-token filters and token anomaly searches are out of scope. A researcher with access to the original cledger snapshot and evaluator can rerun the conversation for finer detail. The synthetic conformance suite retains per-token reference values solely to test numerical alignment.
 
 ## Storage belongs to the participant
 

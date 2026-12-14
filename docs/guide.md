@@ -1,17 +1,19 @@
-# Contributor guide
+# Operator guide for agents and hands-on users
 
 [Home](../README.md) · [Leaderboard](../LEADERBOARD.md) · [Scoring spec](spec.md)
 
-Fork the repository if you plan to submit. Clone your fork, create a branch and run the commands below from the checkout root. For a local trial you can clone the upstream repo directly.
-
-```sh
-git clone https://github.com/evintunador/know-thy-next.git
-cd know-thy-next
-```
+Use this guide to run the benchmark. For code changes, read [AGENTS.md](../AGENTS.md). If the user wants a trial, start with the [synthetic example](#reproduce-the-example). Keep installation, reading a real ledger, sending tokens to a server and publishing results separate in scope. Never paste an export into the agent conversation.
 
 ## Install the command
 
-Use the [direct GitHub install](../README.md#already-have-cledger) or run `uv tool install --python 3.12 .` from a clone. With Python 3.12 in an activated virtual environment, `python -m pip install .` also works. Install cledger separately using its own instructions and check that `cledger export` works in the project. No npm release of either project is required.
+For an existing cledger user, install directly with [uv](https://docs.astral.sh/uv/). Run the second command inside the selected project with the user's chosen labels. It invokes `cledger export` internally.
+
+```sh
+uv tool install --python 3.12 git+https://github.com/evintunador/know-thy-next.git
+know-thy-next --participant robin --project garden --dataset sample-01 --preset base --download
+```
+
+Check that the JSON has positive message and token counts and inspect exclusions. Omit `--download` after caching the model. If cledger is missing, [install it separately](https://github.com/evintunador/conversation-ledger) or supply an existing export. For a local checkout, use `uv tool install --python 3.12 .` or `python -m pip install .` in an activated Python 3.12 virtual environment.
 
 The installed command accepts the same arguments as `python score.py`. Omit the JSONL filename to export the current branch in memory. Use an explicit file to freeze the same input across runs. The default track is personal. Use `--track synthetic` for examples. Redirect stdout to a private location outside the project if you want to save a result.
 
@@ -42,6 +44,13 @@ Replace the preset with the three custom checkpoint flags above for other models
 This adapter has simulated response tests only. It needs [vLLM completion responses](https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/openai/completion/serving.py) with aligned prompt IDs and observed prompt log probabilities. Check a known fixture against local scoring before using it. A chat-only endpoint or generated-token probabilities are insufficient. Stop if the server cannot provide prompt likelihoods.
 
 ## Reproduce the example
+
+Clone the repository if needed. Use your fork and a new branch for submissions.
+
+```sh
+git clone https://github.com/evintunador/know-thy-next.git
+cd know-thy-next
+```
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/) in the repo root. The first run downloads public model files. No paid service, GPU or cledger installation is needed for the example.
 

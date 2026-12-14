@@ -1,6 +1,6 @@
 # Stage 1 scoring specification
 
-[Requirements](requirements.md) · [Contributor guide](guide.md) · [Example record](../scores/demo.json) · [Numerical checks](conformance.md)
+[Requirements](requirements.md) · [Operator guide](guide.md) · [Example record](../scores/demo.json) · [Numerical checks](conformance.md)
 
 This describes the current implementation. [Design decisions](design.md) cover future storage and competition rules.
 

@@ -1,48 +1,35 @@
 # know-thy-next
 
-**How surprising is your next message?** Run a small language model locally on your coding conversations. See how well it predicts what you actually typed, one token at a time.
+**How predictable are you when you work with a coding agent?** Give a small language model the conversation so far and measure how surprising it finds what you typed next. Try the same model on two projects to see where your messages are harder to predict.
 
-[View the leaderboard](LEADERBOARD.md) · [Submit your scores](docs/guide.md#submit-a-result) · [Compare projects and models](docs/guide.md#compare-projects-and-models)
+[See the leaderboard](LEADERBOARD.md) · [Instructions for your agent or you](docs/guide.md) · [Try a synthetic conversation](docs/guide.md#reproduce-the-example)
 
-## Already have cledger?
+## Would I want this on my machine?
 
-Install directly from GitHub with [uv](https://docs.astral.sh/uv/). From a project where `cledger export` works, use your own public aliases in place of the examples.
-
-```sh
-uv tool install --python 3.12 git+https://github.com/evintunador/know-thy-next.git
-know-thy-next --participant robin --project garden --dataset sample-01 --preset base --download
-```
-
-The CLI reads the current branch through your installed `cledger`, scores locally and prints JSON. Nothing is submitted automatically. Omit `--download` after the first run. Use `--preset instruct` for the other preset. [Bring your own weights or vLLM server](docs/guide.md#use-your-own-model) if you already host a model.
-
-## Try it on a synthetic conversation
-
-From the repository root with [uv](https://docs.astral.sh/uv/) installed, run
-
-```sh
-uv venv --python 3.12
-uv pip install -r requirements.txt
-source .venv/bin/activate
-python score.py fixtures/demo.jsonl --participant demo --project bakery --dataset bread-v1 --track synthetic --preset base --download
-```
-
-The [bread conversation](fixtures/demo.jsonl) has two human messages. The base preset scores their 19 tokens at about **6.895 bits/token**. Higher means the model found the words less predictable. Topic, typos, pasted text and sample selection matter. This metric says nothing about intelligence.
-
-## Stage 1 in plain English
-
-Imagine pausing a conversation just before each word you typed. The evaluator sees the preceding dialogue and the part of your message already typed. It assigns a probability to what comes next. The scorer repeats this for every human token, including the first one. The model sees no other conversations and learns no personal weights. **No training, paid API or GPU required.**
-
-Both pretrained and instruction-tuned models can compete in this stage. Personalized context and fine-tuning are future experiments.
-
-## Bring your own projects
-
-Export each project locally with [conversation-ledger](https://github.com/evintunador/conversation-ledger), then run one or both SmolLM2 presets or a compatible checkpoint. Submit one aggregate JSON per public project, sample and model by pull request. Keep private project results local. Keep the transcripts private. The leaderboard separates model configurations and labels all results **self-reported**. Automated checks catch inconsistent records, but cannot establish that someone actually ran a model on genuine conversations.
-
-| I want to… | Start here |
+| Question | What to expect |
 | --- | --- |
-| Run, compare, submit or review scores | [Contributor guide](docs/guide.md) |
-| Decide what the benchmark should do | [Requirements and acceptance criteria](docs/requirements.md) |
-| Reimplement or audit the calculation | [Scoring and record specification](docs/spec.md) |
-| Compare a machine or contribute numerical results | [Conformance guide](docs/conformance.md) |
-| Understand planned storage and ranking rules | [Design decisions](docs/design.md) |
-| Change the code with a coding agent | [Agent instructions](AGENTS.md) |
+| Do I need a subscription? | No. The default scorer runs on your CPU. The first setup downloads Python dependencies and model files. Cached local runs work offline. |
+| How much space? | About 1 GB in our Apple Silicon test, including roughly 715 MiB for the Python environment and 260 MiB for the base model. Allow extra space for installer caches. Platform, extra models and accelerator packages can change that considerably. |
+| Will it run in the background? | No. You start each run. Larger histories take more CPU time. The scorer installs no hooks or scheduler. |
+| What does it read? | A [conversation-ledger](https://github.com/evintunador/conversation-ledger) export from your current branch or a file you choose. A synthetic example lets you try it without installing cledger or sharing your own work. |
+| Where do my messages go? | Local scoring processes the export in memory and prints an aggregate result. It creates no transcript copy or analytics database. The optional server mode sends recoverable conversation tokens to the server you choose. |
+| Do I have to compete? | No. Nothing is submitted automatically. Keep private projects local. Public participation is a separate pull request. |
+
+## What would I learn?
+
+In the [bread example](fixtures/demo.jsonl), the base model scores two human messages at **6.895 bits per token**. A token is a piece of text, sometimes just part of a word. Higher scores mean the model assigned lower probabilities to the text you wrote. Only your messages count toward the score. Prior assistant replies help the model predict them.
+
+Stage 1 uses the active conversation without training on you or looking across your other chats. Compare results under the same evaluator and settings. Language, topic, typos and pasted code all affect the number. A high score says little about the quality of the work.
+
+The current [leaderboard](LEADERBOARD.md) groups self-reported scores by model and settings. Its examples are synthetic. You get one summary per run today. Saved turn histories and a local dashboard are [planned](docs/design.md).
+
+## Ask your agent
+
+> Follow the [operator guide](docs/guide.md) to run the synthetic example locally. Explain the score and what you would read before trying one of my projects. Keep the results local.
+
+| Goal | Instructions |
+| --- | --- |
+| Install, score a project or change models | [Operator guide](docs/guide.md#install-the-command) |
+| Compare projects or share a public result | [Compare runs](docs/guide.md#compare-projects-and-models) · [Submission rules](docs/guide.md#submit-a-result) |
+| Check a machine's numerical results | [Conformance guide](docs/conformance.md) |
+| Understand or change the benchmark | [Requirements](docs/requirements.md) · [Specification](docs/spec.md) · [Coding agent instructions](AGENTS.md) |
