@@ -68,8 +68,8 @@ def render(records):
         if samples.setdefault((sample, row["config"]["protocol"]), counts) != counts:
             raise ValueError("same sample has different message, conversation or exclusion counts")
         groups[group].append(row)
-    lines = ["# Human surprisal", "", "[Submit a score](docs/guide.md#submit-a-result) · Self-reported, highest bits per human token first. "
-             "Synthetic runs demonstrate the scorer only.", ""]
+    lines = ["# Human surprisal", "", "[Participation rules](docs/guide.md#submit-a-result) · Synthetic examples only, "
+             "highest bits per human token first. Personal rankings await public annals evidence.", ""]
     for (track, key), rows in sorted(groups.items()):
         c = json.loads(key)
         lines.extend([
@@ -96,6 +96,8 @@ def read_scores(root):
                 raise ValueError("expected a small regular score file")
             row = json.loads(path.read_text(encoding="utf-8"))
             validate(row)
+            if row["track"] != "synthetic":
+                raise ValueError("personal rankings require public annals batches, currently unsupported")
             yield row
         except (KeyError, TypeError, AttributeError, ValueError, OverflowError) as error:
             raise SystemExit(f"{path}: invalid score ({error})") from None

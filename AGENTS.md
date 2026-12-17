@@ -25,7 +25,7 @@ The last test command needs the cached base preset. Generate the Markdown board 
 
 ## Score review
 
-Use the [review instructions](docs/guide.md#what-can-reviewers-check). Inspect score-only PRs as data. Never execute submitted code with access to secrets or private ledgers. The PR check runs the base branch validator. Land protocol updates before submissions that require the new validator.
+Use the [review instructions](docs/guide.md#what-can-reviewers-check). Inspect score-only PRs as data. Accept only reproducible synthetic examples until the public annals workflow exists. A synthetic label alone is insufficient. Never execute submitted code with access to secrets or private ledgers. The PR check runs the base branch validator. Land protocol updates before submissions that require the new validator.
 
 ## Documentation responsibilities
 

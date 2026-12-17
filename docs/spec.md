@@ -27,9 +27,11 @@ The CPU evaluator uses the causal logits at offset `i-1-s` from input `x[s:e-1]`
 
 Use a pinned model and matching tokenizer revision. Local inference uses eager attention, eval mode, FP32 weights and one CPU thread. Compute cross-entropy in FP64 and divide by ln(2). The experimental vLLM backend sends `x[s:e]`, requests prompt log probabilities and returned IDs, verifies alignment, and selects the actual token's natural log probability at offset `i-s`. Discard the generated token. Missing target probabilities fail the run. Local directories and remote model identities are declared by the operator.
 
-## Public aggregate
+## Score record and public examples
 
 Sum token losses within streams and then across streams with `math.fsum`. Divide total bits by human token count for the token-weighted mean. Perplexity equals two raised to this mean.
+
+The CLI produces personal or synthetic aggregates. Only synthetic demonstrations may enter the repository board. Both rendering from disk and `--check` reject personal records until the [public evidence requirement](design.md#what-a-public-ranking-requires) can be verified. A track label alone cannot authenticate a fixture.
 
 Each file in `scores/*.json` is one UTF-8 object up to 16 KiB. The [example](../scores/demo.json) enumerates required fields. Unknown fields are rejected.
 

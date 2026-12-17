@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import torch
@@ -125,6 +126,16 @@ class TestScoring(unittest.TestCase):
         case["input_sha256"] = "different"
         with self.assertRaises(ValueError):
             conformance.compare(reference, run)
+
+    def test_public_board_requires_evidence(self):
+        personal = dict(RECORD, track="personal")
+        leaderboard.validate(personal)  # Local aggregates remain valid.
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "scores").mkdir()
+            (root / "scores/example.json").write_text(json.dumps(personal))
+            with self.assertRaisesRegex(SystemExit, "public annals batches"):
+                list(leaderboard.read_scores(root))
 
     def test_checked_in_board(self):
         records = [json.loads(p.read_text()) for p in sorted(Path("scores").glob("*.json"))]

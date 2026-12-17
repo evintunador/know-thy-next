@@ -1,6 +1,6 @@
 # Human surprisal
 
-[Submit a score](docs/guide.md#submit-a-result) · Self-reported, highest bits per human token first. Synthetic runs demonstrate the scorer only.
+[Participation rules](docs/guide.md#submit-a-result) · Synthetic examples only, highest bits per human token first. Personal rankings await public annals evidence.
 
 ## Synthetic · unpersonalized · HuggingFaceTB/SmolLM2-135M-Instruct
 

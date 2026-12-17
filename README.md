@@ -13,7 +13,7 @@
 | Will it run in the background? | No. You start each run. Larger histories take more CPU time. The scorer installs no hooks or scheduler. |
 | What does it read? | A [conversation-ledger](https://github.com/evintunador/conversation-ledger) export from your current branch or a file you choose. A synthetic example lets you try it without installing cledger or sharing your own work. |
 | Where do my messages go? | Local scoring processes the export in memory and prints an aggregate result. It creates no transcript copy or analytics database. The optional server mode sends recoverable conversation tokens to the server you choose. |
-| Do I have to compete? | No. Nothing is submitted automatically. Keep private projects local. Public participation is a separate pull request. |
+| Do I have to compete? | No. Nothing is submitted automatically. Keep private projects local. Personal rankings will require public conversation history and separately published scoring records. |
 
 ## What would I learn?
 
@@ -21,7 +21,7 @@ In the [bread example](fixtures/demo.jsonl), the base model scores two human mes
 
 Stage 1 uses the active conversation without training on you or looking across your other chats. Compare results under the same evaluator and settings. Language, topic, typos and pasted code all affect the number. A high score says little about the quality of the work.
 
-The current [leaderboard](LEADERBOARD.md) groups self-reported scores by model and settings. Its examples are synthetic. You get one summary per run today. Saved turn histories and a local dashboard are [planned](docs/design.md).
+The [leaderboard](LEADERBOARD.md) currently shows synthetic examples only. [Public participation](docs/design.md#what-a-public-ranking-requires) is still in development. You get one summary per run today. Saved turn histories and a local dashboard are [planned](docs/design.md).
 
 ## Ask your agent
 
@@ -30,6 +30,6 @@ The current [leaderboard](LEADERBOARD.md) groups self-reported scores by model a
 | Goal | Instructions |
 | --- | --- |
 | Install, score a project or change models | [Operator guide](docs/guide.md#install-the-command) |
-| Compare projects or share a public result | [Compare runs](docs/guide.md#compare-projects-and-models) · [Submission rules](docs/guide.md#submit-a-result) |
+| Compare projects or check eligibility | [Compare runs](docs/guide.md#compare-projects-and-models) · [Submission rules](docs/guide.md#submit-a-result) |
 | Check a machine's numerical results | [Conformance guide](docs/conformance.md) |
 | Understand or change the benchmark | [Requirements](docs/requirements.md) · [Specification](docs/spec.md) · [Coding agent instructions](AGENTS.md) |
