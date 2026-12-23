@@ -20,7 +20,7 @@ Suppose Robin asks a short question and later writes a long follow-up.
 
 The combined score is 440 divided by 100. A long message contributes more tokens. The same rule works across conversations, people and projects. Perplexity is two raised to the combined bits per token. Compare scores only under compatible models, tokenizers and scoring settings.
 
-Higher scores rank first because the game asks whose words the evaluator found hardest to predict. Pasted logs, random strings and unusual terminology can all raise the score. Reproducing the arithmetic cannot establish human authorship or the value of the work. The longer-term research question is how surprising people are while doing consequential work. Repository stars, independent reviews and merge status can help explore that question. Record when each was observed so a new star or review cannot silently change an old comparison. Each has selection biases. A conversation anchored to a commit may concern something else entirely.
+Higher scores rank first because the game asks whose words the evaluator found hardest to predict. Pasted logs, random strings and unusual terminology can all raise the score. Reproducing the arithmetic cannot establish human authorship or the value of the work. The longer-term research question is how surprising people are while doing consequential work. Repository stars, independent reviews and merge status can help explore that question. Show when mutable metadata was observed so readers can interpret changes between refreshes. Each has selection biases. A conversation anchored to a commit may concern something else entirely.
 
 ## Selecting a time period
 
@@ -43,7 +43,7 @@ For “last 50 human turns,” first apply the project, participant and date fil
 
 Annals stores versioned records. A namespace keeps the benchmark's derived records separate from cledger's original events. Saving a batch and publishing it require separate choices. If transport cannot keep unpublished records local, use SQLite. A participant can keep a local index as well. The scorer must never install hooks or add derived metadata to an employer's repository automatically.
 
-**One scored human turn is the smallest saved observation.** Keep its occurrence time, source event and ordering references, run identifier, total bits, exact token and UTF-8 byte counts, and count of targets with shortened history. Record the evaluator revision, tokenizer, scoring settings, runtime, source snapshot, selection rules and attribution mapping with the run. Record the original assistant model when available.
+**One scored human turn is the smallest saved observation.** Keep its occurrence time, source event and ordering references, run identifier, total bits, exact token and UTF-8 byte counts, and count of targets with shortened history. Record the evaluator revision, tokenizer, scoring settings, runtime, source snapshot, selection rules, exclusions, coverage and attribution mapping with the run. Record the original assistant model when available.
 
 This supports message-level quantiles, variance and skewness, change over time and resampling by conversation. Total bits per message describe a different distribution from bits per token within each message. Comparisons of context or personalization require matched runs on the same targets. Semantic novelty and usefulness would require separate evidence.
 
@@ -53,25 +53,37 @@ Discard individual token losses after scoring. A researcher can replay an access
 
 Every real public entry, including a custom view, requires published annals batches. A local database, an aggregate JSON file or a public code repository alone cannot qualify. Until the evidence workflow exists, the example board is for synthetic demonstrations only.
 
-For example, Robin works on a public library and a private application. Both can appear in Robin's local analytics. To enter the library in a public comparison, Robin would need to do the following.
+A public score must be traceable to a particular run. Its evidence includes the published scoring records, the source revision and the public cledger history needed to replay the calculation. That includes earlier turns used as context. Following those references can reveal the original conversation. Private projects stay local, including their names, counts, hashes and scores.
 
-1. Identify a frozen public revision of the library and its public cledger history. All inputs needed for replay, including earlier turns used as context, must be accessible. A reviewer could read the original dialogue by following the links.
-2. Explicitly publish the library's derived batches in the benchmark namespace. A reviewer should be able to trace each measurement to its source, inspect the run settings and reproduce the aggregate. Never include the private application's name, counts, hashes or scores.
-3. Establish coverage separately. If Robin skips a second eligible public project, the library score alone cannot qualify Robin for the default people ranking. The private application never counts toward public coverage.
+Project owners control participation through annals. The design relies on annals to enforce project setup and any permissions specific to know-thy-next. A contributor's ability to submit a code change alone conveys no permission to publish scoring records. The benchmark consumes authorized public records and leaves project permissions to annals. This integration is pending.
 
-The default people ranking requires **all discoverable eligible public history under a versioned discovery rule**. A successful run over a handpicked sample can still have incomplete coverage. Check coverage before applying a time filter so a narrow date range cannot conceal skipped projects.
+### Coverage depends on what projects make available
 
-The proposed discovery rule starts with attributable contributions on public source repositories' remote default branches. Include accessible archives, organizations and third-party projects. Count upstream contributions once across forks and mirrors. Exclude inaccessible repositories and disclose gaps in discovery.
+Suppose Robin contributes to 50 repositories. Twelve have recorded conversations, but only eleven make the necessary history available. The default people ranking considers those eleven. The other projects have no effect on Robin's score or eligibility. The board does not investigate why a ledger is unavailable or infer that a project has zero activity.
 
-Use cledger's rules to determine which records belong to the default branch. For example, a squash merge may replace three commits with one. If cledger maps the old conversation anchors to the merged commit, follow that mapping instead of guessing from the text.
+Robin must still cover all eligible public history in those eleven projects under the discovery rule. Choosing to score only ten leaves a partial result for local analysis. Check coverage before applying display filters so a narrower view cannot conceal a skipped project. A Git author identity alone cannot verify a hosting account.
 
-A proposed distinction is to list a repository with no public ledger as outside the measurable population. A failed fetch of a known public ledger or unresolved attribution leaves coverage uncertain and would block the default rank until resolved. A Git author identity alone cannot verify a hosting account.
+The proposed discovery rule follows attributable contributions on public source repositories' remote default branches, including accessible archives and third-party projects. Count upstream contributions once across forks and mirrors. For example, a squash merge may replace three commits with one. If cledger maps the old conversation anchors to the merged commit, follow that mapping instead of guessing from the text.
+
+### A date range uses the evidence available at refresh
+
+The leaderboard answers “What do currently available records tell us about January?” A January conversation published in March can change January's result. If a source disappears, becomes private or loses required context, the next refresh removes affected observations and recomputes totals, eligibility and positions. A participant with no qualifying evidence drops out. Any affected later predictions require valid context before they can count again.
+
+Pinning inputs for an individual run supports independent replay while the evidence remains accessible. A shared leaderboard link saves the query. Opening it again uses the latest available evidence. No central archive of past rankings, exposure dates or aggregate changes is required. Removing a result cannot recall copies others downloaded.
 
 ## Canonical means the default view
 
-Maintainers choose a versioned default evaluator, metric, eligibility rules, coverage requirement and tie policy. Label custom views explicitly. People can share alternative views by pinning the policy version, public snapshot and filters. Keep older views reproducible while their sources remain available. A backdated event can affect a new snapshot of last January while the previously shared January view stays pinned. A change to the default must leave historical scores labeled with their original rules.
+Maintainers select a versioned evaluator, metric, coverage rule, default filters and tie policy. A shared view identifies its policy version, metric, interval and filters. A change of default leaves earlier metric definitions identifiable. Label custom views and keep incompatible evaluator configurations separate.
 
-People and projects are the initial subjects. A possible organization view would group repositories by owner at the snapshot date. Show contributor counts and how much one contributor dominates the result. Repository ownership says little about employment.
+The dashboard lets readers combine filters on any recorded field visible in their view, including repository, organization, original assistant, evaluator and occurrence time. For example, select one organization's projects during release week, then group by repository. Organization membership here describes repository ownership. It says little about employment. Show contributor counts and whether a single contributor dominates.
+
+Minimum sample sizes are adjustable display filters. A people view might start with at least three repositories and 25 conversations per person. These numbers illustrate the controls. Readers can lower either minimum and inspect the resulting counts. Changing a filter never waives public evidence requirements or reveals private entries.
+
+### Gaming and alternative metrics
+
+The benchmark addresses gaming through transparent metrics and metadata filters. It has no process for judging individual messages or disqualifying people for writing unusual text. The scoring protocol still defines which turns contain eligible human text.
+
+One experiment could use embeddings to measure how closely a message relates to the project. Another could estimate a probability that the message resembles natural language and use it to weight the message's contribution to mean bits per token. A probability between zero and one requires a conversion from the classifier's raw logit. Either approach could undervalue genuine code, unfamiliar languages or a sudden change of direction. Test those cases alongside random strings before considering an adjusted metric for the default view. Keep raw surprisal available and identify the model and formula for each alternative.
 
 ## Implementation boundaries
 
@@ -82,8 +94,6 @@ People and projects are the initial subjects. A possible organization view would
 
 ## Questions still open
 
-- What evidence distinguishes a repository without public cledger history from an incomplete search?
-- Where can a contributor publish batches if they lack write access to the source repository?
-- Which views may include partial coverage, and what sample size supports a meaningful rank?
+- How should attribution work when the same person uses multiple Git identities?
+- Which sample thresholds make the default views informative across different project sizes?
 - How much independent replay is required before a result can appear?
-- How should the board respond to redaction or a source going private? Removing a listing cannot recall copies already downloaded.
