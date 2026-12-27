@@ -49,6 +49,24 @@ This supports message-level quantiles, variance and skewness, change over time a
 
 Discard individual token losses after scoring. A researcher can replay an accessible snapshot for finer detail. Only the synthetic numerical tests retain per-token reference losses. Avoid duplicating transcript text, token IDs or logits in derived records. Even timing and source references can reveal activity.
 
+## Reusing measurements across metrics
+
+Suppose Robin scores 100 turns and saves each turn’s total bits and token count in annals. Later Robin tries an experimental metric that weights each message by a classifier’s estimate of how likely it is to contain natural language. The classifier needs to read those messages, but the language model that scored them can stay offline. A single perplexity for all 100 turns would lose the information needed to apply different weights.
+
+Each metric declares the measurements it needs and how to combine them. For each selected turn, look up compatible results in authorized annals records or local storage. The same calculation must work from scratch, with partial reuse or entirely from existing measurements.
+
+| Available evidence for the 100 turns | Work required for the weighted score |
+| --- | --- |
+| None | Score and classify all 100 turns. |
+| All losses and counts, 60 classifier results | Classify the remaining 40 turns. |
+| All losses, counts and classifier results | Combine the measurements without running either model. |
+
+For this example, divide the sum of weighted bits by the sum of weighted token counts. Report no score if the denominator is zero. Changing only the weighting formula can reuse both sets of inputs. The classifier and formula remain research proposals.
+
+Match each measurement to its source and the inputs that actually affected it. A language model loss depends on the target, preceding context, model and tokenizer revisions, scoring protocol and compatible runtime. A classifier reading only the target can reuse its prediction after an earlier reply changes. Switching classifier versions invalidates those predictions while preserving compatible language model losses.
+
+Record which measurements were reused or recomputed and the versions that produced them. If a required value cannot be recovered or recomputed, report incomplete coverage. Never silently drop the turn. Reuse does not establish independent verification or override source permissions. An independent replay must be able to bypass saved results.
+
 ## What a public ranking requires
 
 Every real public entry, including a custom view, requires published annals batches. A local database, an aggregate JSON file or a public code repository alone cannot qualify. Until the evidence workflow exists, the example board is for synthetic demonstrations only.
@@ -87,7 +105,7 @@ One experiment could use embeddings to measure how closely a message relates to 
 
 ## Implementation boundaries
 
-- **Updates.** Begin with frozen exports and full rebuilds. A cledger event ID can omit attribution metadata. A late turn or redaction can change later predictions. Pin the relevant representation, rebuild affected conversations and expose only complete runs. Defer integration details until annals defines snapshot and change tracking.
+- **Updates.** Support full rebuilds from frozen exports. A cledger event ID can omit attribution metadata. A late turn or redaction can change later predictions. Pin the relevant representation, recompute affected measurements and expose only complete runs. Defer integration details until annals defines snapshot and change tracking.
 - **Local controls.** Start compute manually. Dashboard prompts, idle periods, scheduled windows and continuous updates are opt-in. The local dashboard and SQL queries can include private data. Public views use only reviewed public inputs. Never transmit local filters or private records to create a share link.
 - **Hardware.** Test candidate reference models on an 8 GB M1 Air and modest Windows and Linux machines. Measure memory, throughput and [numerical agreement](conformance.md) before grouping runtimes. [Review close rankings](https://github.com/evintunador/know-thy-next/issues/1) when precision matters.
 - **Future services.** Hosted scoring and paid queries would require separate consent and rights review. Local use remains independent of either service.
