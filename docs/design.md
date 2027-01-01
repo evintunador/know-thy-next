@@ -53,7 +53,7 @@ Discard individual token losses after scoring. A researcher can replay an access
 
 Suppose Robin scores 100 turns and saves each turn’s total bits and token count in annals. Later Robin tries an experimental metric that weights each message by a classifier’s estimate of how likely it is to contain natural language. The classifier needs to read those messages, but the language model that scored them can stay offline. A single perplexity for all 100 turns would lose the information needed to apply different weights.
 
-Each metric declares the measurements it needs and how to combine them. For each selected turn, look up compatible results in authorized annals records or local storage. The same calculation must work from scratch, with partial reuse or entirely from existing measurements.
+Metric dependencies form a directed acyclic graph (DAG). Each metric declares the measurements it needs and how to combine them. A run evaluates shared dependencies once and rejects cycles before starting inference. For each selected turn, look up compatible results in authorized annals records or local storage. The same calculation must work from scratch, with partial reuse or entirely from existing measurements.
 
 | Available evidence for the 100 turns | Work required for the weighted score |
 | --- | --- |

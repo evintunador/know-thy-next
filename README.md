@@ -32,4 +32,5 @@ The [leaderboard](LEADERBOARD.md) currently shows synthetic examples only. [Publ
 | Install, score a project or change models | [Operator guide](docs/guide.md#install-the-command) |
 | Compare projects or check eligibility | [Compare runs](docs/guide.md#compare-projects-and-models) · [Submission rules](docs/guide.md#submit-a-result) |
 | Check a machine's numerical results | [Conformance guide](docs/conformance.md) |
+| Pick up an implementation issue | [Roadmap and dependencies](docs/roadmap.md) |
 | Understand or change the benchmark | [Requirements](docs/requirements.md) · [Specification](docs/spec.md) · [Coding agent instructions](AGENTS.md) |
